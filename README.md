@@ -36,13 +36,21 @@ dotnet nuget add source \
 
 After this, every example below works against the GitHub Packages feed.
 
+### Release 1.1.4
+
+This stable servicing release updates the MCP SDK to 2.4.1, Hosting.Abstractions
+to 10.0.16, and the .NET SDK to 10.0.405. It also updates the test SDK to
+18.13.0 and the xUnit runner to 4.0.2. The Docker images are pinned to the
+verified immutable manifests for ASP.NET 10.0.16 and SDK 10.0.405. It preserves
+.NET 10, xUnit v2, and the stable version channel.
+
 ### Release 1.1.3
 
-This stable servicing release updates the MCP SDK to 2.4.0, .NET runtime
-packages to 10.0.15, and the SDK to 10.0.404. It also updates SourceLink to
+This stable servicing release updated the MCP SDK to 2.4.0, .NET runtime
+packages to 10.0.15, and the SDK to 10.0.404. It also updated SourceLink to
 10.0.404, the test SDK to 18.12.0, and coverlet to 10.1.1. The Docker images
-are pinned to the verified immutable manifests for ASP.NET 10.0.15 and SDK
-10.0.404. It preserves .NET 10, xUnit v2, and the stable version channel.
+were pinned to the verified immutable manifests for ASP.NET 10.0.15 and SDK
+10.0.404. It preserved .NET 10, xUnit v2, and the stable version channel.
 
 The publication path remains GitHub Packages only; this repository does not
 provide NuGet.org promotion or container-registry publication.
