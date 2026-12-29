@@ -36,12 +36,29 @@ dotnet nuget add source \
 
 After this, every example below works against the GitHub Packages feed.
 
+### Release 1.2.0
+
+This stable feature release adds `net11.0` next to `net10.0`: the `Netcap`
+library ships `lib/net10.0` and `lib/net11.0`, and the `Netcap.Mcp` tool ships
+`tools/net10.0` and `tools/net11.0`, so `dnx` and `dotnet tool` use the .NET 11
+build when the .NET 11 runtime is present. Builds use the .NET 11 SDK 11.0.101;
+CI also installs SDK 10.0.405 and runs every test on both frameworks.
+
+It updates the MCP SDK to 2.5.0, because the 2.4.x line is no longer serviced.
+MCP SDK 2.5.0 requires the 11.0.1 versions of the `Microsoft.Extensions.*`
+abstractions on every framework, including .NET 10, so Hosting.Abstractions
+moves to 11.0.1. SourceLink moves to 11.0.101. The container image still runs
+on ASP.NET 10.0.16 and publishes the `net10.0` build; its runtime base image is
+pinned to the rebuilt immutable manifest for that tag, and the build stage uses
+the pinned SDK 11.0.101 image. The stable version channel and xUnit v2 are
+unchanged.
+
 ### Release 1.1.4
 
-This stable servicing release updates the MCP SDK to 2.4.1, Hosting.Abstractions
-to 10.0.16, and the .NET SDK to 10.0.405. It also updates the test SDK to
-18.13.0 and the xUnit runner to 4.0.2. The Docker images are pinned to the
-verified immutable manifests for ASP.NET 10.0.16 and SDK 10.0.405. It preserves
+This stable servicing release updated the MCP SDK to 2.4.1, Hosting.Abstractions
+to 10.0.16, and the .NET SDK to 10.0.405. It also updated the test SDK to
+18.13.0 and the xUnit runner to 4.0.2. The Docker images were pinned to the
+verified immutable manifests for ASP.NET 10.0.16 and SDK 10.0.405. It preserved
 .NET 10, xUnit v2, and the stable version channel.
 
 ### Release 1.1.3
@@ -105,7 +122,7 @@ unchanged.
   default, ≤ 30 minutes per `start_capture`, ≤ 60 s `capture_now`,
   ≤ 8 active sessions, LRU eviction beyond 32 retained sessions.
 
-## Register the MCP server in an MCP client via `dnx` (.NET 10)
+## Register the MCP server in an MCP client via `dnx` (.NET 10 or later)
 
 .NET 10 ships a `dnx` script that runs a .NET tool **without a global
 install** — a one-shot launcher in the spirit of `npx`. Wire
@@ -138,7 +155,7 @@ Notes:
   for available versions.
 - Anything after the package name is passed straight to the tool, so
   `--stdio` (or `--http --port 3001`) lands on the server.
-- Requires the .NET 10 SDK on the machine running the MCP client.
+- Requires the .NET 10 or .NET 11 SDK on the machine running the MCP client.
 
 ## Install
 
