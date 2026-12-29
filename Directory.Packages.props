@@ -4,13 +4,13 @@
   </PropertyGroup>
 
   <ItemGroup Label="Microsoft.Extensions">
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Model Context Protocol">
-    <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
-    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
-    <PackageVersion Include="ModelContextProtocol.Core" Version="2.4.1" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.5.0" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <PackageVersion Include="ModelContextProtocol.Core" Version="2.5.0" />
   </ItemGroup>
 
   <ItemGroup Label="Capture">
@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Build / source link">
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.404" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
   </ItemGroup>
 

@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:a84a78a01d38f9fe54058562a507c0fc24f9193625a4d3df124755a985d14d72 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:482bca7e7729e4a3231f67968b91a9ae167943e8d9f1c9b3e8f4ec0216c3afeb AS base
 RUN apt-get update -y \
     && apt-get install -y --no-install-recommends apt-utils \
     && echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections \
@@ -7,7 +7,7 @@ RUN apt-get update -y \
 USER root:root
 WORKDIR /app
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:1c547a334138af68cb39bc40ac7cb312d805818994691ac7bd4548340947a0fa AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["Directory.Build.props", "Directory.Packages.props", "version.json", "./"]
@@ -19,7 +19,7 @@ RUN dotnet restore "src/Netcap.Mcp/Netcap.Mcp.csproj" \
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "src/Netcap.Mcp/Netcap.Mcp.csproj" \
-    -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+    -c $BUILD_CONFIGURATION -f net10.0 -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
